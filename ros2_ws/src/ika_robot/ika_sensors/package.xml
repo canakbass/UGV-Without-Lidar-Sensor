@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>Sensors package for TEKNOFEST 2026 UGV</description>
   <maintainer email="user@todo.todo">user</maintainer>
-  <license>TODO: License declaration</license>
+  <license>MIT</license>
 
   <depend>rclpy</depend>
   <depend>sensor_msgs</depend>

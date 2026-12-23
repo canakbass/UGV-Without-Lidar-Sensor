@@ -36,14 +36,9 @@ def generate_launch_description():
             name='controller',
             output='screen'
         ),
-        # 5. Navigation Node (Ultrasonic Proximity Array Steering)
-        Node(
-            package='ika_control',
-            executable='navigation',
-            name='navigation',
-            output='screen'
-        ),
-        # 6. Serial Bridge (ESP32 Hardware & Simulation Physics)
+        # Not: ika_control/navigation burada başlatılmaz; o da /cmd_vel yayınladığı için
+        # controller ile çakışır ve durma etaplarında (CIKIS_DURMA vb.) aracı ilerletir.
+        # 5. Serial Bridge (mock_mode=True iken Unity olmadan sahte sensör üretir)
         Node(
             package='ika_bridge',
             executable='serial_bridge',
@@ -51,11 +46,18 @@ def generate_launch_description():
             output='screen',
             parameters=[{'mock_mode': False}]
         ),
-        # 7. Web Telemetry Bridge (WebSocket Ground Control Station)
+        # 6. Web Bridge (yer tutucu düğüm)
         Node(
             package='ika_web_bridge',
             executable='web_bridge',
             name='web_bridge',
+            output='screen'
+        ),
+        # 7. Rosbridge WebSocket (ws://localhost:9090 - Unity ve web paneli buraya bağlanır)
+        Node(
+            package='rosbridge_server',
+            executable='rosbridge_websocket',
+            name='rosbridge_websocket',
             output='screen'
         ),
     ])

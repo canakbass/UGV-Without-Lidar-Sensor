@@ -5,10 +5,11 @@
   <version>0.0.0</version>
   <description>Control Logic</description>
   <maintainer email="user@todo.todo">user</maintainer>
-  <license>TODO</license>
+  <license>MIT</license>
 
   <depend>rclpy</depend>
   <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>

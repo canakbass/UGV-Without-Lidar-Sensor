@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>Bringup package for TEKNOFEST 2026 UGV</description>
   <maintainer email="user@todo.todo">user</maintainer>
-  <license>TODO: License declaration</license>
+  <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
   <exec_depend>ros2launch</exec_depend>
@@ -13,6 +13,9 @@
   <exec_depend>ika_vision</exec_depend>
   <exec_depend>ika_decision</exec_depend>
   <exec_depend>ika_bridge</exec_depend>
+  <exec_depend>ika_web_bridge</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rosbridge_server</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>

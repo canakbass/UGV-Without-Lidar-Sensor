@@ -33,31 +33,17 @@ else
     echo "[1/4] ROS2 found. Skipping install."
 fi
 
-# 2. Setup Workspace
-WS_DIR=~/ika_ws
-echo "[2/4] Setting up Workspace at $WS_DIR..."
+# 2. Workspace (depodaki ros2_ws)
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+WS_DIR="$REPO_DIR/ros2_ws"
+echo "[2/4] Workspace: $WS_DIR"
 
-if [ ! -d "$WS_DIR" ]; then
-    mkdir -p "$WS_DIR/src"
-fi
+# 3. Dependencies
+echo "[3/4] Installing runtime dependencies..."
+sudo apt install -y "ros-$ROS_DISTRO-rosbridge-server" python3-colcon-common-extensions python3-opencv python3-numpy
 
-# 3. Copy Source Code
-WINDOWS_SRC="/mnt/c/Users/1hayr/OneDrive/Desktop/ika yeni/ika_ws/src"
-
-echo "[3/4] Copying project files from Windows..."
-cp -r "$WINDOWS_SRC/." "$WS_DIR/src/"
-
-# FIX: Force Cleanup of Build Artifacts
-echo "      [CRITICAL] Cleaning old build artifacts..."
+echo "      Cleaning old build artifacts..."
 rm -rf "$WS_DIR/build" "$WS_DIR/install" "$WS_DIR/log"
-
-# FIX: Ensure resources exist
-mkdir -p "$WS_DIR/src/ika_robot/ika_control/resource" && touch "$WS_DIR/src/ika_robot/ika_control/resource/ika_control"
-mkdir -p "$WS_DIR/src/ika_robot/ika_vision/resource" && touch "$WS_DIR/src/ika_robot/ika_vision/resource/ika_vision"
-mkdir -p "$WS_DIR/src/ika_robot/ika_decision/resource" && touch "$WS_DIR/src/ika_robot/ika_decision/resource/ika_decision"
-mkdir -p "$WS_DIR/src/ika_robot/ika_sensors/resource" && touch "$WS_DIR/src/ika_robot/ika_sensors/resource/ika_sensors"
-mkdir -p "$WS_DIR/src/ika_robot/ika_bridge/resource" && touch "$WS_DIR/src/ika_robot/ika_bridge/resource/ika_bridge"
-mkdir -p "$WS_DIR/src/ika_robot/ika_web_bridge/resource" && touch "$WS_DIR/src/ika_robot/ika_web_bridge/resource/ika_web_bridge"
 
 # 4. Build
 echo "[4/4] Building ROS2 Packages using $ROS_DISTRO..."
@@ -75,6 +61,6 @@ echo "=========================================="
 echo ""
 echo "To start the simulation, RUN THIS COMMAND:"
 echo "------------------------------------------"
-echo "source ~/ika_ws/install/setup.bash && ros2 launch ika_bringup system.launch.py"
+echo "source $WS_DIR/install/setup.bash && ros2 launch ika_bringup system.launch.py"
 echo "------------------------------------------"
 echo ""

@@ -126,6 +126,11 @@ class ControllerNode(Node):
         speed = STATE_SPEEDS[self.state]
         steering = 0.0
         
+        # Durma etaplarında (CIKIS_DURMA, PLATFORM_ATIS, INIS_DURMA) dönüş komutu da verme
+        if speed == 0.0:
+            self.pub_cmd.publish(cmd)
+            return
+        
         if not self.us_received:
             cmd.linear.x = 0.12
             self.pub_cmd.publish(cmd)

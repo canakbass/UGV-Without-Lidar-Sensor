@@ -1,11 +1,12 @@
 #!/bin/bash
 set -e
-WS_DIR=~/ika_ws
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+WS_DIR="$REPO_DIR/ros2_ws"
 
 echo "Installing ROS-TCP-Endpoint in WSL..."
 cd "$WS_DIR/src"
 if [ ! -d "ROS-TCP-Endpoint" ]; then
-    git clone -b ros2 https://github.com/Unity-Technologies/ROS-TCP-Endpoint.git
+    git clone -b main-ros2 https://github.com/Unity-Technologies/ROS-TCP-Endpoint.git
 fi
 cd "$WS_DIR"
 

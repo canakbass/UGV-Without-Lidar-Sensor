@@ -18,7 +18,7 @@ setup(
     maintainer='user',
     maintainer_email='user@todo.todo',
     description='Serial Bridge for ESP32',
-    license='TODO',
+    license='MIT',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [

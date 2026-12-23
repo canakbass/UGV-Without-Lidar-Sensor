@@ -16,7 +16,7 @@ setup(
     maintainer='user',
     maintainer_email='user@todo.todo',
     description='State Machine',
-    license='TODO',
+    license='MIT',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [

@@ -25,5 +25,7 @@ echo "=========================================="
 echo "   SYSTEM READY FOR LAUNCH                "
 echo "=========================================="
 
-source ~/ika_ws/install/setup.bash
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+WS_DIR="$REPO_DIR/ros2_ws"
+source "$WS_DIR/install/setup.bash"
 ros2 launch ika_bringup system.launch.py

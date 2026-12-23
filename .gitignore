@@ -110,3 +110,6 @@ pnpm-debug.log*
 *~
 .DS_Store
 Thumbs.db
+
+# ROS-TCP-Endpoint (setup_ros_tcp.sh ile indirilir)
+ros2_ws/src/ROS-TCP-Endpoint/

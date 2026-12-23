@@ -16,7 +16,7 @@ setup(
     maintainer='user',
     maintainer_email='user@todo.todo',
     description='Sensors package for TEKNOFEST 2026 UGV',
-    license='TODO: License declaration',
+    license='MIT',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [

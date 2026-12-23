@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>Web Bridge</description>
   <maintainer email="user@todo.todo">user</maintainer>
-  <license>TODO</license>
+  <license>MIT</license>
 
   <depend>rclpy</depend>
 

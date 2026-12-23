@@ -21,6 +21,7 @@ from rclpy.node import Node
 from std_msgs.msg import String
 from sensor_msgs.msg import CompressedImage
 from ika_interfaces.msg import SignDetection
+import base64
 import cv2
 import numpy as np
 import time
@@ -49,7 +50,13 @@ class VisionDetector(Node):
                 CompressedImage, '/camera/compressed', 
                 self.image_cb, 10
             )
-            self.get_logger().info('Camera: ROS topic /camera/compressed')
+            # Unity (CameraStreamer.cs) kareleri base64 JPEG olarak bu konuya yayınlar
+            self.create_subscription(
+                String, '/camera/image_base64',
+                self.image_base64_cb, 10
+            )
+            self.get_logger().info(
+                'Camera: ROS topics /camera/compressed, /camera/image_base64')
         else:
             cam_id = self.get_parameter('local_camera_id').value
             self.cap = cv2.VideoCapture(cam_id)
@@ -62,6 +69,12 @@ class VisionDetector(Node):
         self.current_state = msg.data
 
     def image_cb(self, msg):
+        self.handle_jpeg(msg.data)
+
+    def image_base64_cb(self, msg):
+        self.handle_jpeg(msg.data, is_base64=True)
+
+    def handle_jpeg(self, data, is_base64=False):
         if self.current_state in ["IDLE", "MANUAL"]:
             return
         
@@ -70,7 +83,7 @@ class VisionDetector(Node):
             return
         
         try:
-            jpeg_data = bytes(msg.data)
+            jpeg_data = base64.b64decode(data) if is_base64 else bytes(data)
             np_arr = np.frombuffer(jpeg_data, np.uint8)
             frame = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
             if frame is not None:
